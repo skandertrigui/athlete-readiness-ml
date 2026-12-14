@@ -1,0 +1,45 @@
+random_state: 42
+
+paths:
+  raw_dir: data/raw
+  food_images_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  reports_dir: reports
+  models_dir: models
+
+participants_overview: participant-overview.xlsx
+
+nutrition:
+  backend: auto            # auto | vlm | heuristic
+  model: gemini-3.5-flash-lite  # modèle de vision utilisé si backend = vlm
+  max_image_side: 1024
+  day_cutoff_hour: 4       # une photo prise avant 4h compte pour la veille
+  max_images: 150          # plafond d'images envoyées au modèle (null = toutes), réparti entre participants
+  min_interval_s: 6.0      # délai minimal entre deux appels (palier gratuit : environ 10 requêtes par minute)
+  time_budget_min: 15      # au-delà, les images restantes passent en repli heuristique (null = pas de limite)
+  max_retries: 3
+  use_as_features: true   # trop parcellaire (2 mois) pour entrer dans les modèles
+
+preprocessing:
+  robust_z_threshold: 4.0
+  low_wear_minutes: 720
+  ffill_limits:
+    weight_kg: 14
+    rhr: 3
+    ss_overall_score: 1
+    sleep_min_best: 1
+
+performance_index:
+  weights: {wellness: 0.4, recovery: 0.3, load: 0.3}
+  readiness_weight: 2.0
+  baseline_min_days: 14
+  sweet_spot: {low: 0.8, high: 1.3, floor: 0.5, ceil: 2.0}
+
+modeling:
+  injury_horizon_days: 7
+  post_injury_exclusion_days: 7
+  min_history_days: 28
+  holdout_fraction: 0.2
+  n_cv_splits: 4
+  n_search_iter: 25

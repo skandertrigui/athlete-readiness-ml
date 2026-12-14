@@ -1,0 +1,301 @@
+{
+  "preprocessing": {
+    "hard_bounds_set_to_nan": {
+      "steps": 0,
+      "calories_day": 0,
+      "distance_km": 0,
+      "hr_mean": 0,
+      "hr_min": 0,
+      "hr_max": 0,
+      "rhr": 0,
+      "ss_resting_heart_rate": 0,
+      "sleep_minutes_asleep": 1,
+      "sleep_duration_h": 0,
+      "ss_overall_score": 0,
+      "srpe_rpe_mean": 0,
+      "srpe_duration_min": 0,
+      "srpe_load": 0,
+      "fatigue": 0,
+      "mood": 1,
+      "stress": 2,
+      "sleep_quality": 0,
+      "soreness": 0,
+      "readiness": 0,
+      "weight_kg": 0,
+      "fluid_glasses": 0
+    },
+    "winsorized_values": {
+      "steps": 0,
+      "calories_day": 0,
+      "distance_km": 0,
+      "hr_mean": 1,
+      "hr_max": 1,
+      "rhr": 0,
+      "sleep_minutes_asleep": 15,
+      "srpe_load": 0,
+      "srpe_duration_min": 2,
+      "ex_duration_min": 3,
+      "ex_calories": 2,
+      "weight_kg": 0
+    },
+    "multivariate_outliers": 5,
+    "missing_pct_after": {
+      "distance_km": 8.3,
+      "steps": 8.3,
+      "hr_mean": 34.9,
+      "hr_min": 34.9,
+      "hr_max": 34.9,
+      "hr_std": 34.9,
+      "hr_minutes": 33.3,
+      "rhr": 5.7,
+      "zone_below_min": 9.2,
+      "zone_fatburn_min": 9.2,
+      "zone_cardio_min": 9.2,
+      "zone_peak_min": 9.2,
+      "ex_avg_hr": 45.2,
+      "sleep_minutes_asleep": 24.3,
+      "sleep_minutes_awake": 24.1,
+      "sleep_time_in_bed": 24.1,
+      "sleep_efficiency": 24.1,
+      "sleep_latency_min": 24.1,
+      "sleep_deep_min": 25.2,
+      "sleep_light_min": 25.2,
+      "sleep_rem_min": 25.2,
+      "sleep_wake_stage_min": 25.2,
+      "n_sleep_logs": 24.1,
+      "ss_overall_score": 18.2,
+      "ss_composition_score": 25.4,
+      "ss_revitalization_score": 25.4,
+      "ss_duration_score": 25.4,
+      "ss_deep_sleep_in_minutes": 25.4,
+      "ss_resting_heart_rate": 25.4,
+      "ss_restlessness": 25.4,
+      "weight_kg": 16.9,
+      "fluid_glasses": 48.5,
+      "alcohol": 48.5,
+      "n_meals_declared": 100.0,
+      "fatigue": 23.2,
+      "mood": 23.5,
+      "readiness": 23.2,
+      "sleep_duration_h": 23.2,
+      "sleep_quality": 23.2,
+      "soreness": 23.2,
+      "stress": 23.7,
+      "soreness_n_areas": 23.2,
+      "srpe_rpe_mean": 91.0,
+      "srpe_rpe_max": 91.0,
+      "srpe_activities": 91.0,
+      "injury_text": 90.1,
+      "n_food_photos": 65.4,
+      "kcal_est": 65.4,
+      "protein_g": 65.4,
+      "carbs_g": 65.4,
+      "fat_g": 65.4,
+      "nutrition_confidence": 65.4,
+      "nutrition_method": 65.4,
+      "exif_fallback_share": 65.4,
+      "nutrition_complete": 65.4,
+      "sleep_min_best": 4.6
+    }
+  },
+  "performance_model": {
+    "n_dev": 248,
+    "n_holdout": 77,
+    "n_features": 165,
+    "final_model": "lightgbm",
+    "best_params": {
+      "lightgbm": {
+        "subsample": 1.0,
+        "reg_lambda": 0.0,
+        "num_leaves": 8,
+        "n_estimators": 100,
+        "min_child_samples": 20,
+        "learning_rate": 0.02,
+        "colsample_bytree": 1.0
+      },
+      "ridge": {
+        "kind": "iterative",
+        "alpha": 300.0
+      }
+    },
+    "cv_rmse": {
+      "lightgbm": 16.335157620269737,
+      "ridge": 20.27130543903856,
+      "persistance": 18.743738389792448,
+      "moyenne_mobile_7j": 18.33220718643314
+    },
+    "holdout": {
+      "lightgbm": {
+        "rmse": 16.25639330064926,
+        "mae": 12.499191111892719,
+        "r2": 0.22343410939602237
+      },
+      "ridge_imputation": {
+        "rmse": 16.26318957001067,
+        "mae": 13.067207663358845,
+        "r2": 0.22278465977951512
+      },
+      "persistance": {
+        "rmse": 17.62396625474634,
+        "mae": 14.02317513240688,
+        "r2": 0.08728072875739645
+      },
+      "moyenne_mobile_7j": {
+        "rmse": 15.342394420292967,
+        "mae": 12.19627202124639,
+        "r2": 0.30830250659060554
+      },
+      "moyenne_train": {
+        "rmse": 19.83802833745268,
+        "mae": 15.493386351567619,
+        "r2": -0.15645017925167704
+      }
+    },
+    "holdout_per_participant": {
+      "p01": {
+        "rmse_model": 13.900373683862034,
+        "rmse_persistance": 17.053800304315093,
+        "n": 29
+      },
+      "p03": {
+        "rmse_model": 22.848457954352448,
+        "rmse_persistance": 18.65365129175777,
+        "n": 19
+      },
+      "p05": {
+        "rmse_model": 12.900728430745888,
+        "rmse_persistance": 17.490071962835724,
+        "n": 29
+      }
+    },
+    "leave_one_participant_out": {
+      "p01": {
+        "rmse_model": 18.677443485572308,
+        "rmse_persistance": 20.864298624047866,
+        "n": 123
+      },
+      "p03": {
+        "rmse_model": 17.588277559365437,
+        "rmse_persistance": 18.73275606440361,
+        "n": 85
+      },
+      "p05": {
+        "rmse_model": 18.851289130216717,
+        "rmse_persistance": 17.420700321279575,
+        "n": 119
+      }
+    },
+    "top_features": {
+      "pi": 4.4163,
+      "srpe_duration_min__dev28": 2.0405,
+      "acwr_ewma": 1.9384,
+      "calories_day__dev28": 1.1135,
+      "ss_overall_score__std7": 1.0885,
+      "pi__lag1": 0.6434,
+      "ex_avg_hr": 0.6337,
+      "ss_overall_score": 0.6327,
+      "sleep_quality__dev28": 0.5136,
+      "hr_mean__dev28": 0.4944,
+      "acwr_rolling": 0.4446,
+      "weight_kg__roll3": 0.44,
+      "readiness__std7": 0.3875,
+      "pi__dev28": 0.3418,
+      "fitness_42d": 0.3282
+    }
+  },
+  "injury_model": {
+    "horizon_days": 7,
+    "n_rows": 129,
+    "n_pos_total": 46,
+    "n_pos_dev": 30,
+    "n_pos_holdout": 9,
+    "status": "ok",
+    "final_model": "lightgbm",
+    "n_features": 153,
+    "best_params": {
+      "lightgbm": {
+        "subsample": 0.7,
+        "reg_lambda": 10.0,
+        "num_leaves": 8,
+        "n_estimators": 200,
+        "min_child_samples": 10,
+        "learning_rate": 0.1,
+        "colsample_bytree": 0.8
+      },
+      "logistique": {
+        "kind": "iterative",
+        "C": 0.01
+      }
+    },
+    "cv_pr_auc": {
+      "lightgbm": 0.9238816738816739,
+      "logistique": 0.7266439909297051
+    },
+    "f2_oof_at_threshold": 0.7456140350877193,
+    "holdout": {
+      "lightgbm": {
+        "n": 24,
+        "n_pos": 9,
+        "prevalence": 0.375,
+        "pr_auc": 0.43443500943500946,
+        "roc_auc": 0.5407407407407407,
+        "brier": 0.525467882613529,
+        "threshold": 0.438388625979724,
+        "precision": 0.391304347826087,
+        "recall": 1.0,
+        "f2": 0.7627118644067796,
+        "alert_rate": 0.9583333333333334
+      },
+      "logistique_imputation": {
+        "n": 24,
+        "n_pos": 9,
+        "prevalence": 0.375,
+        "pr_auc": 0.8147667147667148,
+        "roc_auc": 0.8148148148148148,
+        "brier": 0.5256863964161478,
+        "threshold": 0.286624948312465,
+        "precision": 0.375,
+        "recall": 1.0,
+        "f2": 0.75,
+        "alert_rate": 1.0
+      },
+      "lightgbm_calibre": {
+        "n": 24,
+        "n_pos": 9,
+        "prevalence": 0.375,
+        "pr_auc": 0.43443500943500946,
+        "roc_auc": 0.5407407407407407,
+        "brier": 0.38398309337350683,
+        "threshold": 0.3544190974732393,
+        "precision": 0.391304347826087,
+        "recall": 1.0,
+        "f2": 0.7627118644067796,
+        "alert_rate": 0.9583333333333334
+      },
+      "baseline_acwr": {
+        "pr_auc": 0.4393239081454184,
+        "roc_auc": 0.2222222222222222
+      },
+      "baseline_prevalence": {
+        "pr_auc": 0.375
+      }
+    },
+    "top_features": {
+      "rhr": 1.5601,
+      "mood__std7": 0.7226,
+      "fatigue__roll7": 0.3445,
+      "rhr__roll7": 0.3199,
+      "rhr__roll3": 0.3065,
+      "readiness__roll7": 0.2868,
+      "rhr__lag1": 0.23,
+      "sleep_quality__roll7": 0.196,
+      "readiness__dev28": 0.166,
+      "hr_std": 0.1554,
+      "hr_mean": 0.1436,
+      "hr_mean__lag1": 0.1137,
+      "steps__roll3": 0.1014,
+      "stress__roll7": 0.0897,
+      "readiness": 0.0686
+    }
+  }
+}

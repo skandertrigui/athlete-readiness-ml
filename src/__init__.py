@@ -1,0 +1,1 @@
+"""Pipeline d'analyse lifelogging et sport : indice de performance et risque de blessure."""
